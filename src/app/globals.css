@@ -1,0 +1,117 @@
+/* ---------------------------------------------------------
+   Tailwind Base
+--------------------------------------------------------- */
+@import "tailwindcss";
+
+/* ---------------------------------------------------------
+   CSS Variables (Light Mode)
+--------------------------------------------------------- */
+:root {
+  --background: #eef1f5; /* upgraded soft background */
+  --foreground: #1a1a1a;
+
+  --surface: #ffffff; /* card/UI blocks */
+  --surface-secondary: #f7f8fa;
+  --surface-hover: #f0f2f5;
+
+  --border-color: #d9e1e7;
+
+  --primary: #2563eb; /* blue-600 */
+  --primary-hover: #1d4ed8;
+
+  --radius: 12px;
+
+  --transition: 0.25s ease-in-out;
+
+  --shadow-light: 0 12px 30px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------------------------------------------------------
+   Dark Mode Variables
+--------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f1115;
+    --foreground: #e5e5e5;
+
+    --surface: #16181d;
+    --surface-secondary: #1f2227;
+    --surface-hover: #2a2d32;
+
+    --border-color: #2f3338;
+
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+
+    --shadow-light: 0 12px 30px rgba(0, 0, 0, 0.4);
+    --shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ---------------------------------------------------------
+   Global Body Styling
+--------------------------------------------------------- */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background var(--transition), color var(--transition);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------
+   Card Component (Reusable)
+--------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 2rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-light);
+  transition: background var(--transition), box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.card:hover {
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------------
+   Smooth Fade Animation
+--------------------------------------------------------- */
+.fade-in {
+  animation: fadeIn 0.45s ease-in-out both;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------------------------------------------------
+   Button Global Styling
+--------------------------------------------------------- */
+button {
+  transition: background var(--transition), transform var(--transition),
+    box-shadow var(--transition);
+  border-radius: calc(var(--radius) - 4px);
+}
+
+button:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+button:active {
+  transform: scale(0.97);
+}
